@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Developer Tracker</h1>
+            <p>Отслеживайте решенные задачи и время программирования</p>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab(0)">📊 Статистика</div>
+            <div class="tab" onclick="switchTab(1)">➕ Добавить задачу</div>
+            <div class="tab" onclick="switchTab(2)">⏱️ Добавить время программирования</div>
+            <div class="tab" onclick="switchTab(3)">📝 Решенные задачи</div>
+            <div class="tab" onclick="switchTab(4)">⏰ Время программирования</div>
+        </div>
+
+        <div class="content">
+            <!-- Вкладка 1: Статистика -->
+            <div class="tab-content active" id="tab1">
+                <div class="api-config">
+                    <h3>⚙️ Настройка API</h3>
+                    <label>URL вашего бэкенда:</label>
+                    <input type="text" id="apiUrl" value="http://localhost:8000" placeholder="http://localhost:8000">
+                    <button onclick="updateApiUrl()" style="margin-top: 10px;">Обновить URL</button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3 id="tasksCount">0</h3>
+                        <p>Решенных задач</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="timeCount">0</h3>
+                        <p>Часов программирования</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalTime">0</h3>
+                        <p>Всего минут</p>
+                    </div>
+                </div>
+
+                <h3>📈 Быстрые действия</h3>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button onclick="refreshAllData()">🔄 Обновить все данные</button>
+                </div>
+            </div>
+
+            <!-- Вкладка 2: Добавить задачу -->
+            <div class="tab-content" id="tab2">
+                <h2>➕ Добавить решенную задачу</h2>
+                <div class="message" id="taskMessage"></div>
+
+                <div class="form-group">
+                    <label>Название задачи:</label>
+                    <input type="text" id="taskName" placeholder="Например: Реализация авторизации" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Тэг (произвольный):</label>
+                    <input type="text" id="taskTag" placeholder="Например: алгоритмы, бэкенд, бд" required>
+                    <small style="color: #666; margin-top: 5px; display: block;">Можно несколько тэгов через запятую</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Время решения (минуты):</label>
+                    <input type="number" id="taskTimeMinutes" placeholder="Например: 45" min="1" required>
+                </div>
+
+                <button onclick="addSolvedTask()">✅ Добавить задачу</button>
+            </div>
+
+            <!-- Вкладка 3: Добавить время программирования -->
+            <div class="tab-content" id="tab3">
+                <h2>⏱️ Добавить время программирования</h2>
+                <div class="message" id="timeMessage"></div>
+
+                <div class="form-group">
+                    <label>Название сессии:</label>
+                    <input type="text" id="programmingName" placeholder="Например: Разработка API" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Время программирования (минуты):</label>
+                    <input type="number" id="programmingMinutes" placeholder="Например: 120" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Тэг (произвольный):</label>
+                    <input type="text" id="programmingTag" placeholder="Например: python, fastapi, frontend" required>
+                    <small style="color: #666; margin-top: 5px; display: block;">Можно несколько тэгов через запятую</small>
+                </div>
+
+                <button onclick="addProgrammingTime()">✅ Добавить время программирования</button>
+            </div>
+
+            <!-- Вкладка 4: Список задач -->
+            <div class="tab-content" id="tab4">
+                <h2>📝 Решенные задачи</h2>
+                <button class="refresh-btn" onclick="loadSolvedTasks()">🔄 Обновить список</button>
+                <div id="tasksList" class="empty-state">
+                    <div>📁</div>
+                    <p>Нет данных. Добавьте первую задачу!</p>
+                </div>
+            </div>
+
+            <!-- Вкладка 5: Список времени -->
+            <div class="tab-content" id="tab5">
+                <h2>⏰ Время программирования</h2>
+                <button class="refresh-btn" onclick="loadProgrammingTime()">🔄 Обновить список</button>
+                <div id="timeList" class="empty-state">
+                    <div>⏰</div>
+                    <p>Нет данных. Добавьте первое время программирования!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
